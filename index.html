@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090d1c">
+<meta name="description" content="Hindi Jarvis - आपका हिंदी मोबाइल सहायक">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Hindi Jarvis</title>
+<style>
+:root{color-scheme:dark;--bg:#090d1c;--panel:#121a30;--line:#263454;--blue:#72b7ff;--muted:#a9b5cf}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#1c2d55 0,var(--bg) 46%);color:#f4f7ff;font:16px system-ui,-apple-system,sans-serif;min-height:100vh}
+header{padding:22px 18px 10px;text-align:center}h1{margin:0;font-size:27px;letter-spacing:.4px}header p{color:var(--muted);margin:5px 0}
+main{max-width:620px;margin:auto;padding:12px 15px 30px}.orb-wrap{display:grid;place-items:center;padding:18px 0 22px}
+.orb{width:138px;height:138px;border-radius:50%;border:1px solid #7cc5ff88;background:radial-gradient(circle at 35% 30%,#a8ddff,#327ad9 35%,#172b61 68%,#0a1024);box-shadow:0 0 24px #3b9bff88,0 0 70px #2c66ce55;display:grid;place-items:center;font-size:36px}
+.orb.listening{animation:pulse 1s infinite alternate}@keyframes pulse{to{box-shadow:0 0 38px #74c7ff,0 0 100px #438bff99;transform:scale(1.035)}}
+.status{text-align:center;color:var(--muted);font-size:13px;margin-top:12px}
+.panel{background:#111a2dcc;border:1px solid var(--line);border-radius:18px;padding:14px;margin:12px 0;backdrop-filter:blur(8px)}
+.row{display:flex;gap:9px;align-items:center}.row>*{min-width:0}
+button{border:1px solid #42618f;background:#1b3158;color:white;border-radius:13px;padding:12px 14px;font-weight:650;font-size:14px}
+button.primary{background:linear-gradient(135deg,#286fc4,#5544b8);border:0}button:active{transform:scale(.98)}
+input,textarea{width:100%;background:#0b1225;color:white;border:1px solid var(--line);border-radius:12px;padding:13px;font:inherit;outline:none}
+textarea{resize:vertical;min-height:48px;max-height:120px}
+#messages{display:flex;flex-direction:column;gap:10px;max-height:330px;overflow:auto}
+.msg{padding:11px 13px;border-radius:14px;max-width:90%;white-space:pre-wrap;line-height:1.4}.user{align-self:flex-end;background:#254a7d}.bot{align-self:flex-start;background:#1a2540;border:1px solid #2a3a5d}
+.small{font-size:12px;color:var(--muted);line-height:1.5}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.chips button{padding:9px 11px}
+footer{text-align:center;color:#8795b3;font-size:11px;padding:12px}
+</style>
+</head>
+<body>
+<header><h1>✦ Hindi Jarvis</h1><p>आपका हिंदी मोबाइल सहायक</p></header>
+<main>
+  <section class="orb-wrap">
+    <div>
+      <div class="orb" id="orb">✦</div>
+      <div class="status" id="status">तैयार हूँ — बोलिए या लिखिए</div>
+    </div>
+  </section>
+  <section class="panel">
+    <div class="row">
+      <button class="primary" id="mic">🎙 बोलें</button>
+      <button id="speakToggle">🔊 आवाज़ चालू</button>
+      <button id="clear">साफ़ करें</button>
+    </div>
+    <p class="small" style="margin-bottom:0">माइक के लिए ब्राउज़र की अनुमति दें। Voice Recognition आपके ब्राउज़र और इंटरनेट उपलब्धता पर निर्भर करता है।</p>
+  </section>
+  <section class="panel">
+    <div id="messages" aria-live="polite">
+      <div class="msg bot">नमस्ते! मैं Hindi Jarvis का पहला मोबाइल प्रोटोटाइप हूँ। आप मुझसे हिंदी में बात कर सकते हैं। अभी मैं बेसिक कमांड और बातचीत संभालता हूँ; असली AI इंजन अगले चरण में जोड़ा जाएगा।</div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <input id="entry" placeholder="यहाँ अपना संदेश लिखें…" autocomplete="off">
+      <button class="primary" id="send">भेजें</button>
+    </div>
+    <div class="chips">
+      <button data-q="समय बताओ">समय</button>
+      <button data-q="आज की तारीख बताओ">तारीख</button>
+      <button data-q="तुम क्या कर सकते हो?">मदद</button>
+    </div>
+  </section>
+  <section class="panel">
+    <strong>🧠 मेरी नोटबुक</strong>
+    <p class="small">यह नोट इस फोन के ब्राउज़र में सेव होगा।</p>
+    <div class="row"><input id="note" placeholder="कोई नोट लिखें…"><button id="saveNote">सेव</button></div>
+    <div id="savedNote" class="small" style="margin-top:9px"></div>
+  </section>
+  <section class="panel">
+    <strong>अभी उपलब्ध सुविधाएँ</strong>
+    <p class="small">✓ हिंदी चैट इंटरफ़ेस · ✓ बोलकर इनपुट (समर्थित ब्राउज़र में) · ✓ हिंदी में बोलकर जवाब · ✓ स्थानीय नोट सेव करना · ✓ बेसिक कमांड</p>
+    <p class="small">अभी शामिल नहीं: पूर्ण AI चैट मॉडल, फोन पर मनमाना ऐप कंट्रोल, हमेशा सुनने वाला बैकग्राउंड असिस्टेंट। इन्हें सुरक्षित और व्यावहारिक तरीके से अलग चरण में जोड़ेंगे।</p>
+  </section>
+</main>
+<footer>Hindi Jarvis • Mobile Prototype 0.1 • डेटा इसी ब्राउज़र में रहता है</footer>
+<script>
+const $=id=>document.getElementById(id);
+let voiceOn=true;
+function add(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;$('messages').appendChild(d);$('messages').scrollTop=$('messages').scrollHeight}
+function say(text){if(!voiceOn||!('speechSynthesis'in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='hi-IN';u.rate=0.95;window.speechSynthesis.speak(u)}
+function reply(q){
+ const s=q.toLowerCase();let a;
+ if(s.includes('समय')||s.includes('time'))a='अभी समय है '+new Date().toLocaleTimeString('hi-IN',{hour:'2-digit',minute:'2-digit'})+'.';
+ else if(s.includes('तारीख')||s.includes('date'))a='आज '+new Date().toLocaleDateString('hi-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'})+' है।';
+ else if(s.includes('क्या कर')||s.includes('मदद')||s.includes('help'))a='मैं अभी समय और तारीख बता सकता हूँ, हिंदी में आवाज़ दे सकता हूँ और आपकी नोटबुक में नोट सेव कर सकता हूँ। अगले चरण में AI इंजन जोड़ेंगे।';
+ else if(s.includes('नमस्ते')||s.includes('हेलो')||s.includes('hello'))a='नमस्ते! बताइए, मैं आपकी क्या मदद करूँ?';
+ else a='आपका संदेश मिल गया। अभी मेरे पहले संस्करण में बेसिक कमांड हैं; असली AI दिमाग अगले चरण में जोड़ा जाएगा।';
+ add(a,'bot');say(a);
+}
+function send(){const q=$('entry').value.trim();if(!q)return;$('entry').value='';add(q,'user');reply(q)}
+$('send').onclick=send;$('entry').addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+$('speakToggle').onclick=()=>{voiceOn=!voiceOn;$('speakToggle').textContent=voiceOn?'🔊 आवाज़ चालू':'🔇 आवाज़ बंद';if(!voiceOn&&'speechSynthesis'in window)window.speechSynthesis.cancel()};
+$('clear').onclick=()=>{$('messages').innerHTML='';};
+$('saveNote').onclick=()=>{const n=$('note').value.trim();if(!n)return;localStorage.setItem('hj_note',n);$('savedNote').textContent='सेव किया गया: '+n;$('note').value=''};
+$('savedNote').textContent=localStorage.getItem('hj_note')?'सेव किया गया: '+localStorage.getItem('hj_note'):'अभी कोई नोट सेव नहीं है।';
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{$('entry').value=b.dataset.q;send()});
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){const rec=new SR();rec.lang='hi-IN';rec.interimResults=false;rec.onstart=()=>{$('status').textContent='सुन रहा हूँ…';$('orb').classList.add('listening')};rec.onend=()=>{$('status').textContent='तैयार हूँ — बोलिए या लिखिए';$('orb').classList.remove('listening')};rec.onerror=()=>{$('status').textContent='माइक उपलब्ध नहीं — लिखकर भेजें'};rec.onresult=e=>{$('entry').value=e.results[0][0].transcript;send()};$('mic').onclick=()=>{try{rec.start()}catch(e){$('status').textContent='माइक पहले से चालू है'}}}
+else{$('mic').onclick=()=>{$('status').textContent='इस ब्राउज़र में Voice Input समर्थित नहीं; लिखकर भेजें।'}}
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>

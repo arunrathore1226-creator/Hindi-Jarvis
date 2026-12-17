@@ -1,0 +1,10 @@
+{
+  "name": "Hindi Jarvis",
+  "short_name": "Jarvis",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090d1c",
+  "theme_color": "#090d1c",
+  "description": "Hindi mobile assistant prototype",
+  "icons": []
+}
